@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 手机自适应屏幕 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雨伞失主联系页面</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:微软雅黑}
+        body{background:#f0f6ff;padding:30px 20px;text-align:center;}
+        .box{background:#fff;border-radius:16px;padding:40px 20px;max-width:500px;margin:0 auto;box-shadow:0 2px 12px #cce0ff;}
+        h1{color:#224b99;margin-bottom:25px;font-size:24px;}
+        .tip{font-size:16px;color:#555;margin-bottom:30px;line-height:1.7;}
+        .contact-item{margin:18px 0;font-size:18px;color:#111}
+        .label{color:#224b99;font-weight:bold;margin-right:8px}
+        .copy-btn{margin-top:35px;padding:14px 32px;background:#224b99;color:#fff;border:none;border-radius:30px;font-size:17px;cursor:pointer}
+        .thanks{margin-top:40px;color:#777;font-size:15px}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>捡到雨伞，麻烦联系失主</h1>
+        <p class="tip">非常感谢您愿意帮忙归还这把雨伞，以下是我的联系方式</p>
+        <div class="contact-item">
+            <span class="label">联系电话：</span>
+            <span id="tel">138 XXXX XXXX</span>
+        </div>
+        <div class="contact-item">
+            <span class="label">微信账号：</span>
+            <span id="wx">XXXX_wx2026</span>
+        </div>
+        <button class="copy-btn" onclick="copyText()">一键复制全部联系方式</button>
+        <p class="thanks">再次由衷感谢您的善意！</p>
+    </div>
+
+    <script>
+        // 一键复制文本功能
+        function copyText(){
+            const tel = document.getElementById('tel').innerText;
+            const wx = document.getElementById('wx').innerText;
+            const text = `电话：${tel}\n微信：${wx}`;
+            navigator.clipboard.writeText(text).then(()=>{
+                alert("联系方式已复制，直接粘贴即可！");
+            })
+        }
+    </script>
+</body>
+</html>
